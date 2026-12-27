@@ -1,27 +1,88 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10121b">
-<title>Meat Hygiene · Study reels</title>
-<meta name="description" content="Study meat hygiene with 28 narrated reels, searchable notes and quick quizzes. Review lectures 1 to 9, parasites, postmortem inspection and bacterial diseases.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><script defer src="course.js"></script><script defer src="extra.js"></script><script defer src="app.js"></script></head>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Meat Hygiene • Study reels</title>
+<meta name="description" content="Swipe through 46 narrated meat hygiene reels. Follow study topics, search 473 notes and test yourself with 138 questions.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=46a">
+<script defer src="course.js"></script><script defer src="extra.js"></script>
+<script defer src="more.js?v=46a"></script><script defer src="app.js?v=46a"></script>
+</head>
 <body>
-<header><button id="home" class="brand" aria-label="Meat Hygiene, first reel"><img alt="" src="icon.png" width="39" height="39">Meat Hygiene</button>
-<nav aria-label="Study modes"><button id="feed" class="selected" data-icon="feed">Reels</button><button id="saved" data-icon="save">Saved <b id="count" hidden></b></button><button id="shuffle" data-icon="shuffle" aria-pressed="false">Shuffle</button></nav>
-<button id="search" data-icon="search" aria-label="Search all study notes"><span>Search notes</span><kbd>/</kbd></button><button id="mobileList" data-icon="list" aria-label="Browse lectures"></button></header>
-<div class="layout">
-<aside class="sidebar"><div class="sideTitle"><h2>Lectures</h2><span id="total"></span></div><div id="courses"></div>
-<div id="progress"><div><strong>Your progress</strong><span id="watched"></span></div><div id="bars"></div><small>Saved on this device</small></div>
-<button class="about" data-icon="info" id="about">About these reels</button></aside>
-<main id="view" aria-label="Study feed"><section class="stage" aria-label="Current reel">
-<div id="screen"><video playsinline muted autoplay preload="metadata" poster="11.webp" aria-label="Meat hygiene study reel with open captions"></video>
-<button class="hit" id="hit" aria-label="Play or pause"><span id="paused" hidden></span></button>
-<button id="retry" hidden>Reload video</button>
-<div class="controls"><input id="seek" aria-label="Seek in reel" type="range" min="0" max="178" value="0" step="0.1"><div class="transport"><button id="play" aria-label="Play"></button><button id="sound" aria-label="Unmute"></button><span id="time"></span><div class="spacer"></div><button id="loop" title="Loop reel" aria-label="Loop reel" aria-pressed="false" data-icon="loop"></button><button id="speed" aria-label="Change speed">1×</button><button id="expand" data-icon="expand" aria-label="Full screen"></button></div></div>
-</div>
-<div class="tools" aria-label="Actions"><button id="save" data-icon="save" aria-pressed="false"><span>Save</span></button><button id="notes" data-icon="book"><span>Notes</span></button><button id="quiz" data-icon="quiz"><span>Quiz</span></button><button id="share" data-icon="share"><span>Share</span></button></div>
-<div class="step"><button id="up" data-icon="up" aria-label="Previous reel"></button><span id="counter"></span><button id="down" data-icon="down" aria-label="Next reel"></button></div>
-</section>
-<div class="now"><button id="which" aria-label="Select a reel"><span id="ident"></span><strong id="title"></strong></button><button id="next" data-icon="next" aria-label="Play next part"></button></div>
-</main></div>
-<dialog id="drawer" aria-labelledby="panelTitle"><div class="panelTop"><h2 id="panelTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div><div id="content"></div></dialog>
-<div id="toast" role="status" hidden></div><noscript>Enable JavaScript for the interactive feed. <a href="11.mp4">Play Lecture 1</a></noscript></body></html>
+<aside class="sidebar" aria-label="Study library">
+  <button class="brand" data-action="home"><img alt="" src="icon.png" width="39" height="39">Meat Hygiene</button>
+  <button class="searchBar" data-action="search" data-icon="search">Search notes <kbd>/</kbd></button>
+  <nav aria-label="Main">
+    <button data-feed="all" data-icon="home">For You</button>
+    <button data-feed="following" data-icon="people">Following</button>
+    <button data-action="explore" data-icon="explore">Explore</button>
+    <button data-action="saved" data-icon="save">Saved</button>
+    <button data-action="liked" data-icon="heart">Liked</button>
+    <button data-action="profile" data-icon="profile">My progress</button>
+  </nav>
+  <section class="topics"><h2>Study topics</h2><div id="topicList"></div></section>
+  <button class="about" data-action="about" data-icon="info">About these reels</button>
+</aside>
+<main id="view" aria-label="Study feed">
+  <header class="mobileTop">
+    <button data-action="sound" aria-label="Unmute narration"></button>
+    <nav aria-label="Feed"><button data-feed="following">Following</button><button data-feed="all">For You</button></nav>
+    <button data-action="search" aria-label="Search notes" data-icon="search"></button>
+  </header>
+  <section id="stage" aria-label="Current reel">
+    <div id="screen">
+      <div id="frame">
+        <div id="film">
+          <video playsinline muted preload="metadata" aria-label="Study reel with open captions"></video>
+          <img id="peek" alt="" decoding="async" hidden>
+        </div>
+        <button id="hit" aria-label="Play video"><span id="paused" hidden></span></button>
+        <span id="love" hidden data-icon="heart"></span>
+        <span id="spinner" role="status" aria-label="Loading video" hidden></span>
+        <button id="retry" data-action="retry" hidden>Reload video</button>
+      </div>
+      <div class="corner">
+        <button class="desktopSound" data-action="sound" aria-label="Unmute narration"></button>
+        <button data-action="settings" aria-label="Playback options" data-icon="more"></button>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="play" data-action="play" aria-label="Play"></button>
+          <span id="time"></span><span class="spacer"></span>
+          <button id="speed" data-action="speed" aria-label="Change speed">1×</button>
+          <button id="expand" data-action="expand" data-icon="expand" aria-label="Full screen"></button>
+        </div>
+        <input id="seek" aria-label="Seek in reel" type="range" min="0" max="180" value="0" step="0.1">
+      </div>
+    </div>
+    <div class="actions" role="group" aria-label="Reel actions">
+      <div class="avatar">
+        <button id="topicAvatar" data-action="topic" aria-label="View topic"><img id="avatar" alt="" width="46" height="46"></button>
+        <button id="badge" data-action="follow" aria-label="Follow topic" aria-pressed="false"></button>
+      </div>
+      <button id="like" data-action="like" data-icon="heart" aria-pressed="false"><span>Like</span></button>
+      <button id="notes" data-action="notes" data-icon="notes" aria-label="Notes"><span>Notes</span></button>
+      <button id="save" data-action="save" data-icon="save" aria-pressed="false"><span>Save</span></button>
+      <button id="share" data-action="share" data-icon="share" aria-label="Share"><span>Share</span></button>
+      <button class="railQuiz" data-action="quiz" data-icon="quiz" aria-label="Quiz"><span>Quiz</span></button>
+    </div>
+    <div class="meta">
+      <div class="topicLine"><button id="topicName" data-action="topic"></button><button class="follow" id="follow" data-action="follow" aria-pressed="false">Follow</button></div>
+      <button class="caption" data-action="topic"><span id="title"></span><span id="part"></span></button>
+    </div>
+  </section>
+  <div class="step"><button data-action="up" data-icon="up" aria-label="Previous reel"></button><span id="counter"></span><button data-action="down" data-icon="down" aria-label="Next reel"></button></div>
+</main>
+<nav class="dock" aria-label="Study tools">
+  <button data-action="home" data-icon="home">Home</button><button data-action="explore" data-icon="explore">Explore</button>
+  <button data-action="quiz" class="quizButton" aria-label="Quick quiz"><span data-icon="quiz"></span>Quiz</button>
+  <button data-action="saved" data-icon="save">Saved</button><button data-action="profile" data-icon="profile">Profile</button>
+</nav>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <div class="panelTop"><h2 id="panelTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript for the interactive feed. <a href="11.mp4">Play Lecture 1</a></noscript>
+</body></html>
