@@ -63,6 +63,7 @@ function soundUI(){for(const b of all('[data-action="sound"]')){b.innerHTML=icon
 function loading(wait){clearTimeout(loadTimer);$('spinner').hidden=true;if(wait)loadTimer=setTimeout(()=>{$('spinner').hidden=V.paused||!!V.error||V.readyState>=3},450)}
 function playUI(){
  const paused=V.paused;
+ $('stage').classList.toggle('paused',paused);
  $('paused').hidden=!paused||!!V.error||drawer.open;
  $('paused').innerHTML=icon('play');$('play').innerHTML=icon(paused?'play':'pause');
  label($('play'),paused?'Play':'Pause');label($('hit'),paused?'Play video':'Pause video');
@@ -101,7 +102,9 @@ function sync(){
 function markWatched(){if(!isDone(current())){state.done.push(curId());persist()}}
 function tick(){
  const t=V.currentTime||0,r=current(),d=r.cues.duration;
- $('screen').classList.toggle('reading',r.reviewAt!=null&&t>=r.reviewAt-.04);
+ const reading=r.reviewAt!=null&&t>=r.reviewAt-.04;
+ $('screen').classList.toggle('reading',reading);
+ $('stage').classList.toggle('review',reading);
  if(!seeking&&tipTime!==Math.floor(t)){
   tipTime=Math.floor(t);$('time').textContent=clock(t)+' / '+clock(Math.round(d));
   $('seek').setAttribute('aria-valuetext',clock(t)+' of '+clock(d));
@@ -126,7 +129,7 @@ function select(id,t=0,autoplay=true,dir=0){
  $('topicName').textContent=r.topic;$('avatar').src=r.thumb+'.webp';
  label($('topicAvatar'),'Browse '+r.topic);
  for(const [i,side] of ['left','right','bottom'].entries())$('view').style.setProperty('--'+side,ambient[id][i]);
- resetSlide();$('love').hidden=true;$('retry').hidden=true;loading(false);
+ resetSlide();edges.hidden=true;$('love').hidden=true;$('retry').hidden=true;loading(false);
  V.pause();V.poster=id+'.webp';V.setAttribute('aria-label',r.title+' with open captions');
  V.src=id+'.mp4';V.playbackRate=rate;V.loop=state.end==='loop';
  $('seek').max=r.cues.duration;tipTime=-1;
@@ -161,7 +164,7 @@ function save(){say(toggleValue('saved',curId())?'Saved for review':'Removed fro
 function show(title,html){
  clearTimeout(tapTimer);pendingTap=null;
  if(!drawer.open){autoResume=!V.paused&&!V.ended;V.pause();drawer.showModal()}
- $('panelTitle').textContent=title;body.innerHTML=html;drawer.scrollTop=0;$('close').focus({preventScroll:true});
+ $('panelTitle').textContent=title;body.innerHTML=html;body.scrollTop=0;$('close').focus({preventScroll:true});
 }
 function item(id){
  const r=reels[ids.indexOf(id)],score=id in state.scores?' · Quiz '+state.scores[id]+'/'+r.quiz.length:'';
@@ -260,6 +263,13 @@ const actions={
 };
 function dismiss(){if(autoResume&&!drawer.open&&!document.hidden)resume();autoResume=false;playUI()}
 drawer.addEventListener('close',dismiss);
+// Some browsers consume the first click while a long list is decelerating.
+$('close').addEventListener('touchend',e=>{
+ const t=e.changedTouches[0];
+ if(e.cancelable&&!e.touches.length&&t&&document.elementFromPoint(t.clientX,t.clientY)===$('close')){
+  e.preventDefault();drawer.close();
+ }
+},{passive:false});
 drawer.addEventListener('click',e=>{if(e.target===drawer){const a=drawer.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)drawer.close()}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
@@ -281,6 +291,27 @@ document.addEventListener('click',e=>{
 // Media and gestures
 let seeking=false,drag=null,pendingTap=null,noTapUntil=0;
 const seek=$('seek'),hit=$('hit'),view=$('view'),film=$('film'),peek=$('peek');
+// Extend just the outside pixels into the space left by a 9:16 lesson. Keep
+// the original image uncropped and use the active decoder for both layers.
+const edges=$('edges'),edgePaint=edges.getContext('2d',{alpha:false});
+const portrait=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:760px) and (min-height:541px)');
+function paintEdges(){
+ if(!portrait.matches||document.fullscreenElement||V.readyState<2||document.hidden)return;
+ const w=V.videoWidth,h=V.videoHeight,x=edges.width,y=edges.height;
+ if(!w||!h||!edgePaint)return;
+ const offset=Math.round(y*V.offsetTop/film.clientHeight);
+ if(V.clientWidth*h>V.clientHeight*w){
+  edgePaint.drawImage(V,0,0,w,1,0,0,x,offset);
+  edgePaint.drawImage(V,0,0,1,h,0,offset,x/2,y-offset);
+  edgePaint.drawImage(V,w-1,0,1,h,x/2,offset,x/2,y-offset);
+ }else{
+  edgePaint.drawImage(V,0,0,w,1,0,0,x,y/2);
+  edgePaint.drawImage(V,0,h-1,w,1,0,y/2,x,y/2);
+ }
+ edges.hidden=false;
+}
+for(const type of ['loadeddata','seeked','timeupdate'])V.addEventListener(type,paintEdges);
+if(window.ResizeObserver)new ResizeObserver(paintEdges).observe(film);
 let motion=null;
 function resetSlide(){
  if(motion){motion.onfinish=null;motion.cancel();motion=null}
@@ -321,15 +352,14 @@ hit.addEventListener('click',e=>{
  clearTimeout(tapTimer);pendingTap={time:now,x:e.clientX,y:e.clientY};
  tapTimer=setTimeout(()=>{pendingTap=null;toggle()},280);
 });
-view.addEventListener('pointerdown',e=>{
- if(motion||!e.isPrimary||e.button!==0||e.target.closest('input,button:not(#hit),.actions,.controls,.mobileTop'))return;
- drag={x:e.clientX,y:e.clientY,id:e.pointerId,at:performance.now()};
-});
-view.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return;
- const dy=e.clientY-drag.y;
- if(!drag.sliding&&Math.abs(dy)>10&&Math.abs(dy)>Math.abs(e.clientX-drag.x)){
-  drag.sliding=true;drag.height=film.clientHeight;view.setPointerCapture(e.pointerId);clearTimeout(tapTimer);pendingTap=null;
+function beginDrag(point,id){
+ if(motion||drawer.open||point.target.closest('input'))return;
+ drag={x:point.clientX,y:point.clientY,id,at:performance.now()};
+}
+function moveDrag(point){
+ const dy=point.clientY-drag.y;
+ if(!drag.sliding&&Math.abs(dy)>9&&Math.abs(dy)>Math.abs(point.clientX-drag.x)){
+  drag.sliding=true;drag.height=film.clientHeight;clearTimeout(tapTimer);pendingTap=null;
  }
  if(drag.sliding&&!reduced.matches){
   const dir=dy<0?1:-1;
@@ -339,18 +369,48 @@ view.addEventListener('pointermove',e=>{
   }
   film.style.transform='translateY('+Math.max(-drag.height,Math.min(drag.height,dy))+'px)';
  }
-},{passive:true});
-function endDrag(e){
- if(!drag||drag.id!==e.pointerId)return;
- const dy=drag.y-e.clientY,dx=drag.x-e.clientX,dt=performance.now()-drag.at;
- const move=e.type==='pointerup'&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>(dt<220?27:46);
- if(move||drag.sliding)noTapUntil=performance.now()+340;
+}
+function endDrag(point){
+ const dy=point?drag.y-point.clientY:0,dx=point?drag.x-point.clientX:0,dt=performance.now()-drag.at;
+ const move=Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>(dt<250?24:42);
+ const handled=move||drag.sliding;
+ if(handled)noTapUntil=performance.now()+250;
  const slide=drag.dir;drag=null;
  if(slide&&!reduced.matches&&(!move||slide===Math.sign(dy)))slideTo(move?slide:0);
  else if(move)step(Math.sign(dy));
  else resetSlide();
+ return handled;
 }
-for(const type of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(type,endDrag);
+// Keep fingers on their original touch target. Moving implicit capture from
+// a child button to the feed used to cancel the gesture before release.
+const touchKey=t=>'touch-'+t.identifier;
+view.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){if(drag)endDrag(null);return}
+ const t=e.touches[0];beginDrag(t,touchKey(t));
+},{passive:true});
+view.addEventListener('touchmove',e=>{
+ const t=e.touches[0];if(!drag||e.touches.length!==1||drag.id!==touchKey(t))return;
+ moveDrag(t);
+ if(drag.sliding&&e.cancelable)e.preventDefault();
+},{passive:false});
+for(const type of ['touchend','touchcancel'])view.addEventListener(type,e=>{
+ if(!drag)return;
+ const t=Array.from(e.changedTouches).find(t=>touchKey(t)===drag.id);
+ if(t&&endDrag(type==='touchend'?t:null)&&e.cancelable)e.preventDefault();
+},{passive:false});
+view.addEventListener('pointerdown',e=>{
+ if((e.pointerType==='touch'&&'ontouchstart' in window)||!e.isPrimary||e.button!==0||e.target.closest('button:not(#hit),.actions,.controls,.mobileTop'))return;
+ beginDrag(e,e.pointerId);
+});
+view.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ moveDrag(e);
+ if(drag.sliding&&e.pointerType==='mouse'&&!view.hasPointerCapture(e.pointerId))view.setPointerCapture(e.pointerId);
+},{passive:true});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(type,e=>{
+ if(!drag||drag.id!==e.pointerId||(type==='lostpointercapture'&&e.target!==view))return;
+ endDrag(type==='pointerup'?e:null);
+});
 view.addEventListener('wheel',e=>{
  if(drawer.open||e.ctrlKey||e.target.closest('input')||Math.abs(e.deltaY)<(e.deltaMode===0?10:1))return;
  e.preventDefault();const now=performance.now();if(now-lastWheel>460){step(Math.sign(e.deltaY));lastWheel=now}

@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Meat Hygiene • Study reels</title>
 <meta name="description" content="Swipe through 46 narrated meat hygiene reels. Follow study topics, search 473 notes and test yourself with 138 questions.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=46a">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=46c">
 <script defer src="course.js"></script><script defer src="extra.js"></script>
-<script defer src="more.js?v=46a"></script><script defer src="app.js?v=46a"></script>
+<script defer src="more.js?v=46a"></script><script defer src="app.js?v=46c"></script>
 </head>
 <body>
 <aside class="sidebar" aria-label="Study library">
@@ -34,6 +34,7 @@
     <div id="screen">
       <div id="frame">
         <div id="film">
+          <canvas id="edges" aria-hidden="true" width="90" height="160"></canvas>
           <video playsinline muted preload="metadata" aria-label="Study reel with open captions"></video>
           <img id="peek" alt="" decoding="async" hidden>
         </div>
