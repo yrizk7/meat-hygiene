@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10121b">
+<title>Meat Hygiene · Study reels</title>
+<meta name="description" content="Study meat hygiene with 28 narrated reels, searchable notes and quick quizzes. Review lectures 1 to 9, parasites, postmortem inspection and bacterial diseases.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><script defer src="course.js"></script><script defer src="extra.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><button id="home" class="brand" aria-label="Meat Hygiene, first reel"><img alt="" src="icon.png" width="39" height="39">Meat Hygiene</button>
+<nav aria-label="Study modes"><button id="feed" class="selected" data-icon="feed">Reels</button><button id="saved" data-icon="save">Saved <b id="count" hidden></b></button><button id="shuffle" data-icon="shuffle" aria-pressed="false">Shuffle</button></nav>
+<button id="search" data-icon="search" aria-label="Search all study notes"><span>Search notes</span><kbd>/</kbd></button><button id="mobileList" data-icon="list" aria-label="Browse lectures"></button></header>
+<div class="layout">
+<aside class="sidebar"><div class="sideTitle"><h2>Lectures</h2><span id="total"></span></div><div id="courses"></div>
+<div id="progress"><div><strong>Your progress</strong><span id="watched"></span></div><div id="bars"></div><small>Saved on this device</small></div>
+<button class="about" data-icon="info" id="about">About these reels</button></aside>
+<main id="view" aria-label="Study feed"><section class="stage" aria-label="Current reel">
+<div id="screen"><video playsinline muted autoplay preload="metadata" poster="11.webp" aria-label="Meat hygiene study reel with open captions"></video>
+<button class="hit" id="hit" aria-label="Play or pause"><span id="paused" hidden></span></button>
+<button id="retry" hidden>Reload video</button>
+<div class="controls"><input id="seek" aria-label="Seek in reel" type="range" min="0" max="178" value="0" step="0.1"><div class="transport"><button id="play" aria-label="Play"></button><button id="sound" aria-label="Unmute"></button><span id="time"></span><div class="spacer"></div><button id="loop" title="Loop reel" aria-label="Loop reel" aria-pressed="false" data-icon="loop"></button><button id="speed" aria-label="Change speed">1×</button><button id="expand" data-icon="expand" aria-label="Full screen"></button></div></div>
+</div>
+<div class="tools" aria-label="Actions"><button id="save" data-icon="save" aria-pressed="false"><span>Save</span></button><button id="notes" data-icon="book"><span>Notes</span></button><button id="quiz" data-icon="quiz"><span>Quiz</span></button><button id="share" data-icon="share"><span>Share</span></button></div>
+<div class="step"><button id="up" data-icon="up" aria-label="Previous reel"></button><span id="counter"></span><button id="down" data-icon="down" aria-label="Next reel"></button></div>
+</section>
+<div class="now"><button id="which" aria-label="Select a reel"><span id="ident"></span><strong id="title"></strong></button><button id="next" data-icon="next" aria-label="Play next part"></button></div>
+</main></div>
+<dialog id="drawer" aria-labelledby="panelTitle"><div class="panelTop"><h2 id="panelTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div><noscript>Enable JavaScript for the interactive feed. <a href="11.mp4">Play Lecture 1</a></noscript></body></html>
