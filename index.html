@@ -5,13 +5,14 @@
 <meta name="theme-color" content="#000000">
 <title>Meat Hygiene • Study reels</title>
 <meta name="description" content="Swipe through 46 narrated meat hygiene reels. Follow study topics, search 473 notes and test yourself with 138 questions.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=46c">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=76h">
 <script defer src="course.js"></script><script defer src="extra.js"></script>
-<script defer src="more.js?v=46a"></script><script defer src="app.js?v=46c"></script>
+<script defer src="more.js?v=46a"></script><script defer src="app.js?v=76h"></script>
 </head>
 <body>
 <aside class="sidebar" aria-label="Study library">
   <button class="brand" data-action="home"><img alt="" src="icon.png" width="39" height="39">Meat Hygiene</button>
+  <button class="swapCourse" data-action="subjects"><span data-icon="swap"></span><span class="switchLabel">Endoscopy &amp; ultrasound</span><span data-icon="right"></span></button>
   <button class="searchBar" data-action="search" data-icon="search">Search notes <kbd>/</kbd></button>
   <nav aria-label="Main">
     <button data-feed="all" data-icon="home">For You</button>
@@ -27,6 +28,7 @@
 <main id="view" aria-label="Study feed">
   <header class="mobileTop">
     <button data-action="sound" aria-label="Unmute narration"></button>
+    <button class="subjectChip" data-action="subjects" aria-label="Switch subject, currently Meat Hygiene"><img width="22" height="22" alt="" src="icon.png"><span>Meat</span><span data-icon="down"></span></button>
     <nav aria-label="Feed"><button data-feed="following">Following</button><button data-feed="all">For You</button></nav>
     <button data-action="search" aria-label="Search notes" data-icon="search"></button>
   </header>
@@ -85,5 +87,6 @@
   <div id="content"></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
+<noscript><a href="endoscopy.html">Open Endoscopy and Ultrasound</a></noscript>
 <noscript>Enable JavaScript for the interactive feed. <a href="11.mp4">Play Lecture 1</a></noscript>
 </body></html>

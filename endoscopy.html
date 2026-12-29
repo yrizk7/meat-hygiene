@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-subject="scope">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Endoscopy &amp; Ultrasound • Study reels</title>
+<meta name="description" content="Study veterinary endoscopy and ultrasound with 30 short animated lessons, lecture images, searchable notes and 90 quiz questions.">
+<link rel="icon" href="et0.webp"><link rel="stylesheet" href="style.css?v=76h">
+<script defer src="endo.js?v=76h"></script>
+<script defer src="scope-ui.js?v=76h"></script><script defer src="app.js?v=76h"></script>
+</head>
+<body>
+<aside class="sidebar" aria-label="Endoscopy and ultrasound study library">
+  <button class="brand" data-action="home"><img alt="" src="et0.webp" width="39" height="39">Endoscopy</button>
+  <button class="swapCourse" data-action="subjects"><span data-icon="swap"></span><span class="switchLabel">Meat Hygiene</span><span data-icon="right"></span></button>
+  <button class="searchBar" data-action="search" data-icon="search">Search notes <kbd>/</kbd></button>
+  <nav aria-label="Main">
+    <button data-feed="all" data-icon="home">For You</button>
+    <button data-feed="following" data-icon="people">Following</button>
+    <button data-action="explore" data-icon="explore">Explore</button>
+    <button data-action="saved" data-icon="save">Saved</button>
+    <button data-action="liked" data-icon="heart">Liked</button>
+    <button data-action="profile" data-icon="profile">My progress</button>
+  </nav>
+  <section class="topics"><h2>Lectures</h2><div id="topicList"></div></section>
+  <button class="about" data-action="about" data-icon="info">About these reels</button>
+</aside>
+<main id="view" aria-label="Study feed">
+  <header class="mobileTop">
+    <button data-action="sound" aria-label="Unmute narration"></button>
+    <button class="subjectChip" data-action="subjects" aria-label="Switch subject, currently Endoscopy and Ultrasound"><img width="22" height="22" alt="" src="et0.webp"><span>Endoscopy</span><span data-icon="down"></span></button>
+    <nav aria-label="Feed"><button data-feed="following">Following</button><button data-feed="all">For You</button></nav>
+    <button data-action="search" aria-label="Search notes" data-icon="search"></button>
+  </header>
+  <section id="stage" aria-label="Current reel">
+    <div id="screen">
+      <div id="frame">
+        <div id="film">
+          <canvas id="edges" aria-hidden="true" width="90" height="160"></canvas>
+          <video playsinline muted preload="metadata" aria-label="Study reel with open captions"></video>
+          <img id="peek" alt="" decoding="async" hidden>
+        </div>
+        <button id="hit" aria-label="Play video"><span id="paused" hidden></span></button>
+        <span id="love" hidden data-icon="heart"></span>
+        <span id="spinner" role="status" aria-label="Loading video" hidden></span>
+        <button id="retry" data-action="retry" hidden>Reload video</button>
+      </div>
+      <div class="corner">
+        <button class="desktopSound" data-action="sound" aria-label="Unmute narration"></button>
+        <button data-action="settings" aria-label="Playback options" data-icon="more"></button>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="play" data-action="play" aria-label="Play"></button>
+          <span id="time"></span><span class="spacer"></span>
+          <button id="speed" data-action="speed" aria-label="Change speed">1×</button>
+          <button id="expand" data-action="expand" data-icon="expand" aria-label="Full screen"></button>
+        </div>
+        <input id="seek" aria-label="Seek in reel" type="range" min="0" max="180" value="0" step="0.1">
+      </div>
+    </div>
+    <div class="actions" role="group" aria-label="Reel actions">
+      <div class="avatar">
+        <button id="topicAvatar" data-action="topic" aria-label="View topic"><img id="avatar" alt="" width="46" height="46"></button>
+        <button id="badge" data-action="follow" aria-label="Follow topic" aria-pressed="false"></button>
+      </div>
+      <button id="like" data-action="like" data-icon="heart" aria-pressed="false"><span>Like</span></button>
+      <button id="notes" data-action="notes" data-icon="notes" aria-label="Notes"><span>Notes</span></button>
+      <button id="save" data-action="save" data-icon="save" aria-pressed="false"><span>Save</span></button>
+      <button id="share" data-action="share" data-icon="share" aria-label="Share"><span>Share</span></button>
+      <button class="railQuiz" data-action="quiz" data-icon="quiz" aria-label="Quiz"><span>Quiz</span></button>
+    </div>
+    <div class="meta">
+      <div class="topicLine"><button id="topicName" data-action="topic"></button><button class="follow" id="follow" data-action="follow" aria-pressed="false">Follow</button></div>
+      <button class="caption" data-action="topic"><span id="title"></span><span id="part"></span></button>
+    </div>
+  </section>
+  <div class="step"><button data-action="up" data-icon="up" aria-label="Previous reel"></button><span id="counter"></span><button data-action="down" data-icon="down" aria-label="Next reel"></button></div>
+</main>
+<nav class="dock" aria-label="Study tools">
+  <button data-action="home" data-icon="home">Home</button><button data-action="explore" data-icon="explore">Explore</button>
+  <button data-action="quiz" class="quizButton" aria-label="Quick quiz"><span data-icon="quiz"></span>Quiz</button>
+  <button data-action="saved" data-icon="save">Saved</button><button data-action="profile" data-icon="profile">Profile</button>
+</nav>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <div class="panelTop"><h2 id="panelTitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><a href="index.html">Open Meat Hygiene</a></noscript>
+<noscript>Enable JavaScript for the interactive feed. <a href="e11.mp4">Play Lecture 1</a></noscript>
+</body></html>
